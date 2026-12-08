@@ -82,7 +82,9 @@ static void zclCommissioning_ProcessCommissioningStatus(bdbCommissioningModeMsg_
         LREPMaster("BDB_COMMISSIONING_PARENT_LOST\r\n");
         switch (bdbCommissioningModeMsg->bdbCommissioningStatus) {
         case BDB_COMMISSIONING_NETWORK_RESTORED:
-            zclCommissioning_ResetBackoffRetry();
+            // bdb sets the poll rate back to POLL_RATE after a successful
+            // parent lost recovery, so clock it down again like after a connect
+            zclCommissioning_OnConnect();
             break;
 
         default:
